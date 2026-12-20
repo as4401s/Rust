@@ -1,0 +1,89 @@
+[package]
+name = "studio"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "boundary"
+path = "boundary.rs"
+
+[[bin]]
+name = "capture"
+path = "capture.rs"
+
+[[bin]]
+name = "combine"
+path = "combine.rs"
+
+[[bin]]
+name = "dimensions"
+path = "dimensions.rs"
+
+[[bin]]
+name = "frames"
+path = "frames.rs"
+
+[[bin]]
+name = "gates"
+path = "gates.rs"
+
+[[bin]]
+name = "lending"
+path = "lending.rs"
+
+[[bin]]
+name = "matrix"
+path = "matrix.rs"
+
+[[bin]]
+name = "maximum"
+path = "maximum.rs"
+
+[[bin]]
+name = "numbers"
+path = "numbers.rs"
+
+[[bin]]
+name = "parse"
+path = "parse.rs"
+
+[[bin]]
+name = "queue"
+path = "queue.rs"
+
+[[bin]]
+name = "repeat"
+path = "repeat.rs"
+
+[[bin]]
+name = "seats"
+path = "seats.rs"
+
+[[bin]]
+name = "slope"
+path = "slope.rs"
+
+[[bin]]
+name = "split"
+path = "split.rs"
+
+[[bin]]
+name = "stars"
+path = "stars.rs"
+
+[[bin]]
+name = "streams"
+path = "streams.rs"
+
+[[bin]]
+name = "text"
+path = "text.rs"
+
+[[bin]]
+name = "ticket"
+path = "ticket.rs"
+
+[[bin]]
+name = "words"
+path = "words.rs"

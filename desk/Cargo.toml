@@ -1,0 +1,57 @@
+[package]
+name = "desk"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "lab01"
+path = "lab01.rs"
+
+[[bin]]
+name = "lab02"
+path = "lab02.rs"
+
+[[bin]]
+name = "lab03"
+path = "lab03.rs"
+
+[[bin]]
+name = "lab04"
+path = "lab04.rs"
+
+[[bin]]
+name = "lab05"
+path = "lab05.rs"
+
+[[bin]]
+name = "lab06"
+path = "lab06.rs"
+
+[[bin]]
+name = "lab07"
+path = "lab07.rs"
+
+[[bin]]
+name = "lab08"
+path = "lab08.rs"
+
+[[bin]]
+name = "lab09"
+path = "lab09.rs"
+
+[[bin]]
+name = "lab10"
+path = "lab10.rs"
+
+[[bin]]
+name = "lab11"
+path = "lab11.rs"
+
+[[bin]]
+name = "lab12"
+path = "lab12.rs"
+
+[[bin]]
+name = "lab13"
+path = "lab13.rs"
