@@ -1,10 +1,12 @@
-# Rust
+# Rust Tutorial for AI Engineers
 
 Build a movie review tool, one change at a time. First print `great but slow`. By chapter 32 your program can stream a file, explain a bad row, and tell the difference between `great` and `not great`.
 
+Then follow data from tokens to a small neural network. Finish with a separate two-feature inference project and an independent Python check. The examples run on a CPU using the standard library.
+
 ## Start here
 
-Install [stable Rust and Cargo](https://rustup.rs/). Choose **Code → Download ZIP** and extract it, or clone this repository. Open a terminal in the extracted folder containing this README. All Rust examples use the standard library. The optional training exercise also uses Python 3.
+Install [stable Rust and Cargo](https://rustup.rs/). Choose **Code → Download ZIP** and extract it, or clone this repository. Open a terminal in the extracted folder containing this README. All Rust examples use the standard library. The training demonstration and the independent parity check use Python 3.10 or later. Precomputed weights are included for Rust-only practice.
 
 ```sh
 rustc --version
@@ -16,7 +18,7 @@ Look for **Hello, Rust!**. Now create a separate project with `cargo new reviews
 
 ## Follow the chapters
 
-A lab number identifies a file, so you can return to it in several chapters. Blank lines in the numbered labs keep the line numbers aligned with the lesson. Run the commands in the folder shown on screen. Examples below start from the repository root.
+A lab number identifies a file, so you can return to it in several chapters. Find functions by name. The video collapses blank space and wraps long expressions to keep whole functions visible. Run the commands in the folder shown on screen. Examples below start from the repository root.
 
 ```sh
 cargo run --manifest-path desk/Cargo.toml --bin lab07
@@ -77,7 +79,7 @@ Chapter | Try this | Files
 26 · Macros | Expand a macro by hand and check how often an argument runs. | [`future.rs`](workshop/examples/future.rs)
 27 · Safe interfaces | Check the conditions for reading a two-byte field. | [`boundary.rs`](studio/boundary.rs)
 
-### Final project
+### Review pipeline
 
 Chapter | Try this | Files
 --- | --- | ---
@@ -88,7 +90,7 @@ Chapter | Try this | Files
 32 · Testing the application | Test the public contract and add a rule for not slow. | [`contract.rs`](capstone/tests/contract.rs) · [`negation.rs`](exercises/start/negation.rs)
 33 · Review and next steps | Explain how borrowing lets two workers read the same list. | [`lib.rs`](capstone/src/lib.rs)
 
-### Optional AI labs
+### AI engineering
 
 Chapter | Try this | Files
 --- | --- | ---
@@ -100,6 +102,10 @@ Chapter | Try this | Files
 39 · Matrix multiplication | Compute an output cell and test the layout of a matrix. | [`lab10.rs`](desk/lab10.rs) · [`matrix.rs`](studio/matrix.rs)
 40 · Gradient descent | Predict, measure the error and update a weight and bias. | [`lab11.rs`](desk/lab11.rs) · [`slope.rs`](studio/slope.rs)
 41 · A neural network in Rust | Trace a prediction and test what happens when an input is zero. | [`lab12.rs`](desk/lab12.rs)
+42 · Batching and padding | Turn reviews into rows of four tokens and handle an invalid input. | [`inference.rs`](workshop/examples/inference.rs) · [`weights.rs`](workshop/src/weights.rs)
+43 · Embeddings and masked pooling | Average the real token vectors and apply the two trained weights. | [`inference.rs`](workshop/examples/inference.rs) · [`weights.rs`](workshop/src/weights.rs)
+44 · Checking inference against Python | Check order and scores against Python, then find a failure both programs share. | [`inference.rs`](workshop/examples/inference.rs) · [`weights.rs`](workshop/src/weights.rs) · [`parity.py`](workshop/parity.py)
+45 · Measuring inference speed | Measure a release build, define throughput and design a useful follow-up test. | [`inference.rs`](workshop/examples/inference.rs) · [`weights.rs`](workshop/src/weights.rs)
 
 ## Try the borrowing experiment
 
@@ -122,9 +128,27 @@ Film 102 scores +1 in single mode and −1 in pairs mode. Film 103 scores zero i
 
 **Your turn.** Change the expected result for `not slow` in the [starter](exercises/start/negation.rs) to +1. See the failure before you change the rule. Then try `not slow great` and `not slow not great`. Compare with the [solution](exercises/solution/negation.rs) and apply your idea to the pairs policy without changing single mode.
 
-## Optional training experiment
+## Training experiment
 
 Inside **workshop**, run `python3 train.py` (or `py train.py` on Windows). This writes two learned constants to `src/weights.rs`. Review the numbers, then run `cargo run -- "great great slow"` and `cargo test`. These weights fit two teaching examples. Try a negative sentence with a positive word and explain why the model misses it.
+
+## From training to inference
+
+In `workshop`, keep the original +1 and −1 weights for these exercises.
+
+```sh
+cargo run --example inference
+cargo test --example inference
+python3 parity.py
+cargo run --release --example inference -- bench
+```
+
+The example accepts at most four whitespace-separated words per review. Each row is processed independently in order. It uses two hand-designed features, averages only real word positions and applies the two weights from training. Scores are signed averages, not calibrated probabilities. This CPU example has no model downloads, GPU batching or network requests.
+
+1. Compare `great` (1) with `great but` (0.5). Why does an unknown word change the denominator while a pad does not?
+2. Supply five words. Verify that only this row fails. Check the original empty row too.
+3. Run the Python reference with the unchanged fixtures. Both implementations agree on `not great` (0.5). Write a separate test that expects a negative score. Try a phrase feature and change both implementations. Explain why parity alone misses this bug.
+4. Benchmark the release build several times on one machine. The timer includes 50,000 requests with one invalid row per five. It excludes printing, compilation and warmup. Compare successful predictions per second separately. Repeat with different review lengths, keeping the input mix and hardware fixed for each comparison.
 
 ## Reading
 
